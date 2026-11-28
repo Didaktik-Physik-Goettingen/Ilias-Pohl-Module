@@ -465,9 +465,9 @@ main { max-width: 800px; margin: 0 auto; }
 /* Marked passages: in place, like a marker */
 mark { color: inherit; padding: 0.05em 0; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-mark.mark-important { background: rgba(37, 105, 81, 0.2); }
-mark.mark-unclear   { background: rgba(240, 128, 20, 0.3); }
-mark.mark-resolved  { background: rgba(240, 128, 20, 0.12); }
+mark.mark-important { background: rgba(37, 105, 81, 0.32); }
+mark.mark-unclear   { background: rgba(240, 128, 20, 0.42); }
+mark.mark-resolved  { background: rgba(240, 128, 20, 0.16); }
 .report-legend { margin: 0.4rem 0 0; font-size: 0.9rem; opacity: 0.85; }
 .marks-page { font-size: 1rem; color: #15326a; margin: 1.1rem 0 0.5rem; }
 .marks-note { margin: 0 0 0.5rem; opacity: 0.75; }

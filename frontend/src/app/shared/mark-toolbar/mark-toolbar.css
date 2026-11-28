@@ -1,5 +1,5 @@
-/* One bar, like the overlay's tab row in one piece: card colour, the soft edge of the answer options, the shadow
-   of the module's buttons outside a box. Its options are segments without edges of their own, divided by a thin
+/* One bar, like the overlay's tab row in one piece: card colour, the navy edge of Weiter/Zurück and a clear shadow,
+   so it stands out from the white text box it floats over (Carlo, 2026-11-28: the soft edge was too faint). Its options are segments without edges of their own, divided by a thin
    line; hover and the chosen kind fill a segment to the bar's edge. Fixed to the viewport, moved on scroll. */
 .mark-bar {
     position: fixed;
@@ -9,9 +9,9 @@
     overflow: hidden;
     transform: translateY(-50%);
     background: var(--card-bg);
-    border: 1px solid var(--border-soft);
+    border: 1.5px solid var(--text-primary);
     border-radius: 8px;
-    box-shadow: 0 2px 8px var(--shadow-color);
+    box-shadow: 0 4px 14px var(--mark-bar-shadow);
     white-space: nowrap;
 }
 

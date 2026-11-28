@@ -31,6 +31,11 @@
                                 <input type="checkbox" [checked]="mark.resolvedAt !== null" (change)="toggleResolved(mark)">
                                 Geklärt
                             </label>
+                        } @else if (reserveCheck()) {
+                            <!-- holds „Geklärt“'s place, so all passages in the list end at the same line -->
+                            <span class="mark-check mark-check--placeholder" aria-hidden="true">
+                                <input type="checkbox" tabindex="-1" disabled>Geklärt
+                            </span>
                         }
                         <button type="button" class="btn btn-small btn-quiet" (click)="remove(mark)">Entfernen</button>
                     </div>

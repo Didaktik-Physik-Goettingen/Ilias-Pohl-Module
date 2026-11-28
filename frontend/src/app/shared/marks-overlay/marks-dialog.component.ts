@@ -42,6 +42,8 @@ export class MarksDialogComponent {
         const tab = this.tab();
         return this.summary.markGroups(tab === 'all' ? this.all() : this.all().filter(m => m.kind === tab));
     });
+    // a list with unclear marks keeps „Geklärt“'s place free on the important ones too, so the passages are equally wide
+    readonly reserveCheck = computed(() => this.groups().some(g => g.marks.some(m => m.kind === 'unclear')));
 
 
     constructor(

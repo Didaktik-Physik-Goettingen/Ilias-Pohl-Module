@@ -76,11 +76,33 @@
     overflow-wrap: break-word;
 }
 
+/* „Geklärt“ above „Entfernen“, equally wide (Carlo, 2026-11-28): side by side they took a third of the width.
+   A little lower than elsewhere, so the pair is about as tall as two lines of a quote. */
 .mark-actions {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
     flex-shrink: 0;
+}
+
+.mark-actions .mark-check,
+.mark-actions .btn.btn-small {
+    justify-content: center;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+}
+
+/* takes up „Geklärt“'s width on an important mark, unseen (reserveCheck) */
+.mark-actions .mark-check--placeholder {
+    visibility: hidden;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    margin-bottom: -0.3rem;  /* its gap too: it holds the width only */
+    overflow: hidden;
 }
 
 /* the three tabs: .mark-option (styles.css), as the bar's Wichtig/Unklar, sharing the row */
@@ -111,6 +133,15 @@
     .mark-item {
         flex-direction: column;
         gap: 0.4rem;
+    }
+
+    .mark-actions {
+        flex-direction: row;
+        gap: 0.6rem;
+    }
+
+    .mark-actions .mark-check--placeholder {
+        display: none;
     }
 
     .marks-tabs {

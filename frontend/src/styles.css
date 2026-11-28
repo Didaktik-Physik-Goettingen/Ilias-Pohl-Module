@@ -67,12 +67,13 @@
     --lamp-text: var(--uni-blau-1);
     /* marking (shared/mark-toolbar): the passage while the bar asks (blue), „Wichtig“ (green) and „Unklar“
        (orange); not yellow (tests). An unclear mark set to „Geklärt“ keeps a fainter orange. */
-    --mark-pending-bg: rgba(0, 145, 200, 0.24);
+    --mark-pending-bg: rgba(0, 145, 200, 0.3);
     --mark-important-rgb: 37 105 81;
     --mark-unclear-rgb: 240 128 20;
-    --mark-important-bg: rgb(var(--mark-important-rgb) / 0.2);
-    --mark-unclear-bg: rgb(var(--mark-unclear-rgb) / 0.3);
-    --mark-resolved-bg: rgb(var(--mark-unclear-rgb) / 0.12);
+    --mark-important-bg: rgb(var(--mark-important-rgb) / 0.32);
+    --mark-unclear-bg: rgb(var(--mark-unclear-rgb) / 0.42);
+    --mark-resolved-bg: rgb(var(--mark-unclear-rgb) / 0.16);
+    --mark-bar-shadow: rgba(21, 50, 104, 0.25);
     --result-correct-bg: #e8f5e9;
     --result-correct-border: #4caf50;
     --result-correct-text: #2e7d32;
@@ -141,12 +142,13 @@
     --lamp-bg: rgba(253, 166, 66, 0.10);
     --lamp-border: rgba(255, 197, 131, 0.45);
     --lamp-text: rgb(226, 232, 240);
-    --mark-pending-bg: rgba(80, 165, 210, 0.34);
+    --mark-pending-bg: rgba(80, 165, 210, 0.4);
     --mark-important-rgb: 52 201 138;
     --mark-unclear-rgb: 253 150 50;
-    --mark-important-bg: rgb(var(--mark-important-rgb) / 0.26);
-    --mark-unclear-bg: rgb(var(--mark-unclear-rgb) / 0.3);
-    --mark-resolved-bg: rgb(var(--mark-unclear-rgb) / 0.13);
+    --mark-important-bg: rgb(var(--mark-important-rgb) / 0.36);
+    --mark-unclear-bg: rgb(var(--mark-unclear-rgb) / 0.4);
+    --mark-resolved-bg: rgb(var(--mark-unclear-rgb) / 0.16);
+    --mark-bar-shadow: rgba(0, 0, 0, 0.55);
     --result-correct-bg: rgba(76, 175, 80, 0.15);
     --result-correct-text: #86efac;
     --result-incorrect-bg: rgba(244, 67, 54, 0.15);
