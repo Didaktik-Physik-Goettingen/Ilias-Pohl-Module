@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: min(12px, var(--radius-max));
     max-height: 82vh;
     overflow: hidden;
 }
@@ -36,7 +36,7 @@
     color: var(--text-primary);
     background: none;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: min(5px, var(--radius-max));
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
 }
@@ -54,7 +54,7 @@
     color: var(--text-primary);
     cursor: pointer;
     padding: 0.3rem 0.6rem;
-    border-radius: 4px;
+    border-radius: min(4px, var(--radius-max));
     line-height: 1;
     transition: background 0.15s;
 }
@@ -88,7 +88,7 @@
     color: var(--text-primary);
     background: var(--card-bg);
     border: 1px solid var(--border-soft);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     transition: border-color 0.3s ease;
 }
 
@@ -115,7 +115,7 @@
     color: var(--text-primary);
     border: 1px solid var(--border-soft);
     border-left: 4px solid var(--uni-blau-3);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     box-shadow: 0 1px 3px var(--shadow-color);
     text-align: left;
     font-weight: 400;
@@ -145,7 +145,7 @@
 .term-definition {
     display: block;
     line-height: 1.7;
-    text-align: justify;
+    text-align: var(--text-align-body);
     hyphens: auto;
 }
 

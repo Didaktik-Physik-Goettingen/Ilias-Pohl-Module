@@ -45,7 +45,7 @@
     margin-left: var(--nav-gutter);
     padding: 0.6rem 0.75rem;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: min(5px, var(--radius-max));
     background: transparent;
     color: var(--nav-locked);
     cursor: default;
@@ -242,7 +242,7 @@
     width: 100%;
     padding: 0.3rem 0.5rem 0.3rem 0.75rem;
     border: 2px solid transparent; /* the active row's outline must not shift the label */
-    border-radius: 4px;
+    border-radius: min(4px, var(--radius-max));
     background: transparent;
     color: var(--nav-locked);
     cursor: default;
@@ -338,4 +338,99 @@
         z-index: 1000;
         background: rgba(0, 0, 0, 0.45);
     }
+}
+
+/* ── Design M (styles_design_m.css): the line, markers and open rows in navy instead of the text colour; the
+      current row as M's chosen filter: a light fill with a navy edge on the left, not an inverted block ── */
+:host-context([data-design="m"]) .nav-bar {
+    --text-primary: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .nav-row--open {
+    border-color: transparent;
+}
+
+:host-context([data-design="m"]) .nav-row--open:hover {
+    background: #f5f6f8;
+    border-color: transparent;
+}
+
+:host-context([data-design="m"]) .nav-row--active,
+:host-context([data-design="m"]) .nav-row--active:hover {
+    background: var(--m-auswahl);
+    border-color: transparent;
+    box-shadow: inset 3px 0 0 var(--m-blau);
+    color: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .nav-row--active .nav-marker {
+    box-shadow: none;
+}
+
+:host-context([data-design="m"]) .sub-btn--open:hover {
+    background: var(--m-auswahl);
+    color: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .sub-btn--active,
+:host-context([data-design="m"]) .sub-btn--active:hover,
+:host-context([data-design="m"]) .sub-btn--active:active {
+    border-color: transparent;
+    background: var(--m-auswahl);
+    box-shadow: inset 3px 0 0 var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): a plain list of links, as in a frame on the left. No line, no
+      markers, no boxes: open rows are blue underlined links, the current one bold black, locked ones grey ── */
+:host-context([data-design="classic"]) .nav-bar {
+    --nav-gutter: 0px;
+    border-right: 2px groove var(--classic-grey);
+}
+
+:host-context([data-design="classic"]) .nav-bar-container {
+    padding: 8px;
+}
+
+:host-context([data-design="classic"]) .nav-marker,
+:host-context([data-design="classic"]) .nav-row::after,
+:host-context([data-design="classic"]) .nav-strand::after,
+:host-context([data-design="classic"]) .sub-btn::after {
+    display: none;
+}
+
+:host-context([data-design="classic"]) .nav-row,
+:host-context([data-design="classic"]) .sub-btn {
+    padding: 0.1em 0;
+    border: none;
+    background: none;
+    font-size: 1em;
+    line-height: normal;
+    transition: none;
+}
+
+:host-context([data-design="classic"]) .nav-row--open,
+:host-context([data-design="classic"]) .sub-btn--open,
+:host-context([data-design="classic"]) .nav-row--open:hover,
+:host-context([data-design="classic"]) .sub-btn--open:hover,
+:host-context([data-design="classic"]) .sub-btn--open:active {
+    color: var(--classic-link);
+    background: none;
+    text-decoration: underline;
+    font-weight: normal;
+}
+
+:host-context([data-design="classic"]) .nav-row--active,
+:host-context([data-design="classic"]) .nav-row--active:hover,
+:host-context([data-design="classic"]) .sub-btn--active,
+:host-context([data-design="classic"]) .sub-btn--active:hover,
+:host-context([data-design="classic"]) .sub-btn--active:active {
+    color: #000000;
+    background: none;
+    box-shadow: none;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+:host-context([data-design="classic"]) .seg-dropdown {
+    padding-left: 1.5em;
 }

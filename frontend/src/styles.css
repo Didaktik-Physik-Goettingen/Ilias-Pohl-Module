@@ -93,6 +93,13 @@
 
     /* height of the stripes below the header: the sticky nav starts below them */
     --header-lines-height: 12px;
+
+    /* the design's shape (styles_design_m.css sets other values): corners are capped at --radius-max, so CVC's
+       min(8px, …) stays 8px and M's are all 2px; circles (50%) and pills are not capped */
+    --radius-max: 999px;
+    --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --line-height-body: 2;
+    --text-align-body: justify;
 }
 
 /* global Reset & Base Styles */
@@ -175,13 +182,13 @@ html {
 
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
     background: var(--bg-primary);
     color: var(--text-primary);
-    line-height: 2;
+    line-height: var(--line-height-body);
     display: flex;
     flex-direction: column;
-	text-align: justify;
+	text-align: var(--text-align-body);
 	hyphens: auto;     /* justified text needs it: without it, long German compounds leave wide gaps */
 	font-size: 1rem;
 }
@@ -350,7 +357,7 @@ button.btn {
     padding: 0.75rem 1.5rem;
     
     /* Typography */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.5;
@@ -361,7 +368,7 @@ button.btn {
     /* Appearance */
     background: var(--button-color);
     border: 2px solid var(--button-border-color);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     box-shadow: 0 2px 8px var(--shadow-color);
 
     /* Interaction */
@@ -409,7 +416,7 @@ button.btn {
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
     border: 1px solid var(--border-soft);
-    border-radius: 12px;
+    border-radius: min(12px, var(--radius-max));
     background: var(--card-bg);
     overflow: hidden;
 }
@@ -464,7 +471,7 @@ button.btn {
     padding: 1rem 1.5rem 1rem 3.5rem;
     background: var(--lamp-bg);
     border: 1px solid var(--lamp-border);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     transition: all 0.3s ease;
 }
 
@@ -512,7 +519,7 @@ button.btn {
 
 [data-theme="dark"] .glossary-overlay-panel {
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
+    border-radius: min(12px, var(--radius-max));
 }
 
 /* Strip the inner .container / .card double-styling inside the overlay */
@@ -587,7 +594,7 @@ mjx-container.mark-pending > mjx-math   { --mark-band-color: var(--mark-pending-
     overflow: hidden;
     background: var(--card-bg);
     border: 1.5px solid var(--text-primary);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 .mark-segment {
     display: inline-flex;
@@ -627,7 +634,7 @@ mjx-container.mark-pending > mjx-math   { --mark-band-color: var(--mark-pending-
     width: 0.75rem;
     height: 0.75rem;
     flex-shrink: 0;
-    border-radius: 3px;
+    border-radius: min(3px, var(--radius-max));
 }
 .mark-swatch--important { background: rgb(var(--mark-important-rgb) / 0.75); }
 .mark-swatch--unclear   { background: rgb(var(--mark-unclear-rgb) / 0.85); }
@@ -643,7 +650,7 @@ mjx-container.mark-pending > mjx-math   { --mark-band-color: var(--mark-pending-
     color: var(--text-muted);
     background: transparent;
     border: 2px solid var(--border-soft);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
@@ -709,7 +716,7 @@ a.glossary-link:hover {
 
 .info-box {
     border: 2px solid var(--uni-blau-1);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     padding: 15px;
     margin: 20px 0;
     position: relative;

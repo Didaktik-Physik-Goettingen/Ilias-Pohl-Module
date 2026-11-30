@@ -16,7 +16,7 @@
     background: var(--card-bg);
     color: var(--text-primary);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     padding: 1.75rem 2rem;
     width: 100%;
     max-width: 56rem;
@@ -75,7 +75,7 @@
     padding: 0.6rem 0.25rem 0.7rem;
     background: var(--surface-option);
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }

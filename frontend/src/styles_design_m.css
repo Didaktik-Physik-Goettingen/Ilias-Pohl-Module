@@ -1,0 +1,150 @@
+/* Design M (working name): the university's look, from the portal's M landing page (index-m.html there).
+   White surfaces, navy headings and the way on, dark grey text, Arial at 16 px, left-aligned text, hairlines,
+   2 px corners, no shadows on boxes and buttons, a navy footer. Light only: ThemeService never sets
+   data-theme="dark" with it.
+
+   Everything here is under [data-design="m"], so CVC is untouched. Most of the design is tokens: styles.css reads
+   them, and component CSS reads them too. Where a component needs more, its own CSS has a
+   :host-context([data-design="m"]) block (header, nav-bar, footer): component styles win over global ones.
+   Kept in sync with the Pohl module (design_notes.md, section 8). */
+
+[data-design="m"] {
+    --m-blau: #13306a;
+    --m-blau-hover: #0d2450;
+    --m-text: #25282d;
+    --m-leise: #5d626a;
+    --m-linie: #dfe2e6;
+    --m-linie-stark: #bfc5cd;
+    --m-auswahl: #eef2f7;
+    --m-fokus: #2773b7;
+
+    /* shape */
+    --radius-max: 2px;
+    --font-body: Arial, Helvetica, sans-serif;
+    --line-height-body: 1.6;
+    --text-align-body: left;
+    --header-lines-height: 0px;      /* no stripes: the sticky nav starts at the top */
+
+    /* surfaces: one white page, the nav set apart by a hairline only */
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-main: #ffffff;
+    --card-bg: #ffffff;
+    --bg-footer: var(--m-blau);
+    --border-color: var(--m-linie);
+    --border-soft: var(--m-linie);
+    --shadow-color: transparent;
+
+    --text-primary: var(--m-text);
+    --text-secondary: var(--m-blau);
+    --text-muted: var(--m-leise);
+
+    --surface-option: #f5f6f8;
+    --surface-option-hover: var(--m-auswahl);
+    --surface-info: var(--m-auswahl);
+    --surface-info-hover: #e3e9f2;
+    --quiet-fill-hover: #f5f6f8;
+
+    --button-color: #ffffff;
+    --button-color-hover: var(--m-auswahl);
+    --button-border-color: var(--m-blau);
+    --button-text-color: var(--m-blau);
+    --button-text-color-hover: var(--m-blau);
+    --control-fill: var(--m-blau);
+    --switch-on: var(--m-blau);
+
+    --glossary-link-color: var(--m-blau);
+    --glossary-link-color-hover: var(--m-blau-hover);
+    --row-edge: var(--m-linie-stark);
+    --nav-locked: var(--m-leise);
+
+    font-size: 100%;
+}
+
+[data-design="m"] body {
+    -webkit-font-smoothing: antialiased;
+}
+
+[data-design="m"] :focus-visible {
+    outline: 3px solid var(--m-fokus);
+    outline-offset: 4px;
+}
+
+/* ── Headings and links ─────────────────────────────────────────────────────────────── */
+[data-design="m"] h1,
+[data-design="m"] h3 {
+    color: var(--m-blau);
+}
+
+[data-design="m"] h1 {
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+}
+
+[data-design="m"] h2 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+/* :where() keeps this at a plain a's weight: any class (a link drawn as a button, such as the guides' downloads)
+   keeps its own colours; it still beats styles.css's a, being loaded after it */
+:where([data-design="m"]) a,
+[data-design="m"] a.glossary-link {
+    color: var(--m-blau);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-bottom: none;
+}
+
+:where([data-design="m"]) a:hover,
+[data-design="m"] a.glossary-link:hover {
+    color: var(--m-blau-hover);
+    border-bottom: none;
+}
+
+/* ── Buttons: 1 px edge, no shadow, no press effect; the way on filled navy, Zurück outlined ── */
+[data-design="m"] .btn,
+[data-design="m"] a.btn,
+[data-design="m"] button.btn {
+    border-width: 1px;
+    border-style: solid;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+[data-design="m"] .btn:hover:not(:disabled) {
+    box-shadow: none;
+}
+
+[data-design="m"] .btn:active:not(:disabled) {
+    transform: none;
+}
+
+[data-design="m"] .button-container > .btn:not(.btn-back):not(:disabled),
+[data-design="m"] .btn-primary:not(:disabled) {
+    color: #ffffff;
+    background: var(--m-blau);
+    border-color: var(--m-blau);
+}
+
+[data-design="m"] .button-container > .btn:not(.btn-back):hover:not(:disabled),
+[data-design="m"] .btn-primary:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--m-blau-hover);
+    border-color: var(--m-blau-hover);
+}
+
+/* greyed out, never hidden: a quiet grey instead of CVC's half-transparent block */
+[data-design="m"] .btn:disabled {
+    color: var(--m-leise);
+    background: #f5f6f8;
+    border-color: var(--m-linie);
+    opacity: 1;
+}
+
+/* ── Boxes: hairlines instead of tinted panels ──────────────────────────────────────── */
+[data-design="m"] .spoiler-summary:hover {
+    background: var(--m-auswahl);
+}

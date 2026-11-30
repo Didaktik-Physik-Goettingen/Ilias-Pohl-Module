@@ -7,7 +7,7 @@
 .method-card {
     flex: 1;
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     padding: 1.2rem 1.5rem;
     background: var(--card-bg);
 }

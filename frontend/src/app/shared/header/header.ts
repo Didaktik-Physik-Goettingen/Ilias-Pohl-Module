@@ -41,6 +41,10 @@ export class Header {
         this.themeService.toggleTheme();
     }
 
+    setDesign(event: Event) {
+        this.themeService.setDesign((event.target as HTMLSelectElement).value);
+    }
+
     openSessionDialog() {
         this.showSessionDialog = true;
     }

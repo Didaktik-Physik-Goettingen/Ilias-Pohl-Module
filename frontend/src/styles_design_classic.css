@@ -1,0 +1,181 @@
+/* Design "Classic": the page as someone's first web page in 1996. Browser defaults wherever possible: Times on
+   white, black text, blue underlined links (purple once visited), native grey buttons, text across the full width,
+   grooved rules instead of boxes, no colour fills, no rounded corners, no shadows, the nav a plain list of links.
+   Light only. What stays: the colours that carry meaning or function (marks, right/wrong feedback, test yellow and
+   target purple in headings), the figures and the simulations.
+
+   Everything is under [data-design="classic"], so CVC and M are untouched. Tokens first; then the few rules that
+   hand elements back to the browser (all: revert). Components: :host-context([data-design="classic"]) blocks in
+   header, nav-bar, footer, side-dock and home. Kept in sync with the Pohl module (design_notes.md, section 8). */
+
+[data-design="classic"] {
+    --classic-link: #0000ee;
+    --classic-visited: #551a8b;
+    --classic-grey: #808080;
+
+    /* shape */
+    --radius-max: 0px;
+    --font-body: 'Times New Roman', Times, serif;
+    --line-height-body: normal;
+    --text-align-body: left;
+    --header-lines-height: 0px;
+
+    /* the university's blues are gone: every rule that names one gets black */
+    --uni-blau-1: #000000;
+    --uni-blau-2: #000000;
+    --uni-blau-3: #000000;
+    --uni-blau-4: #000000;
+    --sky-blue: #000000;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-main: #ffffff;
+    --card-bg: #ffffff;
+    --bg-footer: #ffffff;
+    --border-color: var(--classic-grey);
+    --border-soft: var(--classic-grey);
+    --shadow-color: transparent;
+
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --text-muted: #000000;
+
+    --surface-option: #ffffff;
+    --surface-option-hover: #ffffff;
+    --surface-info: #ffffff;
+    --surface-info-hover: #ffffff;
+    --surface-disabled: #ffffff;
+    --surface-disabled-option: #ffffff;
+    --quiet-fill-hover: #ffffff;
+
+    --button-color: #ffffff;
+    --button-color-hover: #ffffff;
+    --button-border-color: #000000;
+    --button-text-color: #000000;
+    --button-text-color-hover: #000000;
+    --control-fill: #000000;
+    --control-text: #ffffff;
+    --switch-on: #000000;
+
+    --glossary-link-color: var(--classic-link);
+    --glossary-link-color-hover: var(--classic-link);
+    --lamp-bg: #ffffff;
+    --lamp-border: var(--classic-grey);
+    --lamp-text: #000000;
+    --row-edge: transparent;
+    --nav-locked: var(--classic-grey);
+    --rail-locked: transparent;
+    --mark-bar-shadow: transparent;
+
+    font-size: 100%;
+}
+
+[data-design="classic"] body {
+    hyphens: manual;
+    -webkit-font-smoothing: auto;
+}
+
+[data-design="classic"] :focus-visible {
+    outline: 1px dotted #000000;
+    outline-offset: 1px;
+}
+
+/* ── Headings: the browser's sizes, bold and black ──────────────────────────────────── */
+[data-design="classic"] h1,
+[data-design="classic"] h2,
+[data-design="classic"] h3 {
+    font-weight: bold;
+    letter-spacing: normal;
+    line-height: normal;
+}
+
+[data-design="classic"] h1 { font-size: 2em; }
+[data-design="classic"] h2 { font-size: 1.5em; }
+[data-design="classic"] h3 { font-size: 1.17em; }
+
+[data-design="classic"] .page-subheadline {
+    margin-top: 0;
+    font-size: 1em;
+}
+
+/* ── Links: blue and underlined, purple once visited; :where() keeps a class's own rule above them ── */
+:where([data-design="classic"]) a,
+:where([data-design="classic"]) a:hover,
+[data-design="classic"] a.glossary-link,
+[data-design="classic"] a.glossary-link:hover {
+    color: var(--classic-link);
+    font-weight: normal;
+    text-decoration: underline;
+    border-bottom: none;
+    transition: none;
+}
+
+:where([data-design="classic"]) a:visited {
+    color: var(--classic-visited);
+}
+
+/* ── The page: text across the full width, the browser's 8 px margin ──────────────── */
+[data-design="classic"] .card {
+    max-width: none;
+    margin: 0;
+    padding: 8px 8px 2em;
+}
+
+/* ── Buttons back to the browser's own grey ones; links drawn as buttons back to links ── */
+:root[data-design="classic"] :is(.btn, .eval-btn, .decision-btn, .session-dialog-confirm, .effort-confirm,
+    .effort-skip, .target-download-btn):is(*, :hover, :active, :focus-visible, :disabled) {
+    all: revert;
+}
+
+/* as wide as their label, also where a container would stretch them */
+:root[data-design="classic"] :is(.btn, .eval-btn, .decision-btn, .session-dialog-confirm, .effort-confirm,
+    .effort-skip):is(*, :hover, :active, :focus-visible, :disabled) {
+    align-self: flex-start;
+}
+
+[data-design="classic"] .button-container {
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+[data-design="classic"] .button-container > .btn {
+    flex: none;
+}
+
+/* ── Boxes: a grooved rule instead of a tinted panel; the spoiler is a native <details> ── */
+[data-design="classic"] .spoiler {
+    border: none;
+}
+
+[data-design="classic"] .spoiler-summary {
+    display: list-item;
+    list-style: revert;
+    padding: 0;
+    cursor: default;
+}
+
+[data-design="classic"] .spoiler-summary::-webkit-details-marker {
+    display: revert;
+}
+
+[data-design="classic"] .spoiler-summary::after {
+    content: none;
+}
+
+[data-design="classic"] .spoiler[open] > .spoiler-summary {
+    border-bottom: none;
+}
+
+[data-design="classic"] .spoiler-content {
+    padding: 0.5em 0 0 1.25em;
+    line-height: normal;
+}
+
+[data-design="classic"] .learning-lamp {
+    padding-left: 1em;
+    border: 2px groove var(--classic-grey);
+}
+
+[data-design="classic"] .learning-lamp::before {
+    content: none;
+}

@@ -1,6 +1,6 @@
 .test-results-container {
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: min(12px, var(--radius-max));
     padding: 2rem;
     margin-bottom: 2rem;
     border: 1px solid var(--physik-gelb);
@@ -73,7 +73,7 @@
     font-size: 3rem;
     font-weight: 700;
     padding: 1rem 2rem;
-    border-radius: 50px;
+    border-radius: min(50px, var(--radius-max));
     background: var(--card-bg);
     color: var(--text-primary);
     box-shadow: 0 1px 3px var(--shadow-color);

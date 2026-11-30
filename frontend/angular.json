@@ -31,7 +31,9 @@
               "src/styles_decision.css",
               "src/styles_target.css",
               "src/styles_summary.css",
-              "src/styles_simulation.css"
+              "src/styles_simulation.css",
+              "src/styles_design_m.css",
+              "src/styles_design_classic.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",

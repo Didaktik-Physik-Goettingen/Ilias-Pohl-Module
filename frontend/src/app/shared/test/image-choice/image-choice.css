@@ -16,7 +16,7 @@
     padding: 1rem;
     background: var(--surface-option);
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     transition: all 0.3s ease;
 }
 
@@ -54,7 +54,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     margin-bottom: 0.75rem;
 }
 
@@ -72,7 +72,7 @@
     top: 8px;
     right: 8px;
     background: rgba(255, 255, 255, 0.9);
-    border-radius: 4px;
+    border-radius: min(4px, var(--radius-max));
     padding: 4px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }

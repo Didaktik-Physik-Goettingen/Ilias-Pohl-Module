@@ -23,7 +23,7 @@
     background: var(--card-bg);
     border: 1px solid var(--border-soft);
     border-top: 4px solid var(--path-accent);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     box-shadow: 0 1px 3px var(--shadow-color);
     overflow: hidden;
     text-align: left;
@@ -146,4 +146,18 @@ a.path-card:focus-visible {
         max-width: 480px;
         margin-inline: auto;
     }
+}
+
+/* ── Design M (styles_design_m.css): the accents in the design's navy, not CVC's light blue; the experiment strand
+      keeps its yellow ── */
+:host-context([data-design="m"]) .home-paths,
+:host-context([data-design="m"]) .path-card--theo {
+    --path-accent: var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): the accents a plain grey rule, both strands alike ── */
+:host-context([data-design="classic"]) .home-paths,
+:host-context([data-design="classic"]) .path-card--exp,
+:host-context([data-design="classic"]) .path-card--theo {
+    --path-accent: var(--classic-grey);
 }

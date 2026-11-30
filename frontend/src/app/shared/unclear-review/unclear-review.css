@@ -43,7 +43,7 @@
     flex: 1;
     min-width: 0;
     line-height: 1.7;
-    text-align: justify;
+    text-align: var(--text-align-body);
     hyphens: auto;
     overflow-wrap: break-word;
     transition: opacity 0.2s;

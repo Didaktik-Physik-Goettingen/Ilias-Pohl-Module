@@ -60,3 +60,27 @@ footer.visible {
         padding: 0.5rem 1rem;
     }
 }
+
+/* ── Design M (styles_design_m.css): navy, white text ── */
+:host-context([data-design="m"]) footer {
+    color: #ffffff;
+    border-top: none;
+    padding-block: 1rem;
+}
+
+/* ── Design Classic (styles_design_classic.css): a grooved rule above plain text, the link blue ── */
+:host-context([data-design="classic"]) footer {
+    padding: 8px;
+    border-top: 2px groove var(--classic-grey);
+    font-size: 0.83em;
+}
+
+:host-context([data-design="classic"]) .footer-department,
+:host-context([data-design="classic"]) .footer-info {
+    font-weight: normal;
+}
+
+:host-context([data-design="classic"]) .footer-link {
+    color: var(--classic-link);
+    text-decoration: underline;
+}

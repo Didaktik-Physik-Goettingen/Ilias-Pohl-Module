@@ -13,7 +13,7 @@
     padding: 1.5rem;
     background: var(--surface-option);
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     transition: all 0.3s ease;
 }
 
@@ -53,7 +53,7 @@
     text-align: center;
     text-decoration: none;
     padding: 0.6rem;
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -100,7 +100,7 @@
     width: 100%;
     background: white;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     margin-top: 1rem;
     margin-bottom: 2rem;
 }

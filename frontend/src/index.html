@@ -7,6 +7,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="icon" type="image/x-icon" href="assets/icons/pohl_icon.svg">
 
+	<!-- design and light/dark before the first paint (no flash); the rule as in ThemeService (theme.ts) and the
+	     portal's design.js: dark only in a design that has it -->
+	<script>
+		try {
+			var designs = { m: { dark: false }, classic: { dark: false } };
+			var design = localStorage.getItem('design');
+			if (designs[design]) document.documentElement.setAttribute('data-design', design);
+			if (localStorage.getItem('theme') === 'dark' && !(designs[design] && !designs[design].dark)) {
+				document.documentElement.setAttribute('data-theme', 'dark');
+			}
+		} catch (e) { /* storage blocked: CVC, light */ }
+	</script>
+
 	<!-- MathJax Configuration -->
     <script>
         MathJax = {

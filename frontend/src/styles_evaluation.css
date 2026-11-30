@@ -3,7 +3,7 @@
     display: flex;
     gap: 2rem;
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: min(12px, var(--radius-max));
     padding: 1.75rem 2rem;
     box-shadow: 0 1px 3px var(--shadow-color);
     margin-top: 2rem;
@@ -23,7 +23,7 @@
     width: 100%;
     max-width: 300px;
     height: auto;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -57,7 +57,7 @@
     padding: 0.65rem 0.85rem;
     background: var(--surface-option);
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -97,7 +97,7 @@
     color: var(--control-text);
     padding: 0.6rem;
     border: 2px solid var(--control-fill);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -134,7 +134,7 @@
     font-size: 0.8rem;
     margin-top: 1.5rem;
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     border-left: 4px solid;
     display: none;
     animation: slideDown 0.3s ease;

@@ -22,7 +22,7 @@
     width: 100%;
     max-width: 450px;
     height: auto;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 @media (max-width: 1200px) {

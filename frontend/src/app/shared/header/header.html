@@ -43,6 +43,8 @@
                     <span></span><span></span><span></span>
                 </button>
             }
+            <!-- design M: the university's logo instead of the module icon (styles_design_m.css) -->
+            <img class="header-logo" src="assets/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
             <img class="header-icon" src="assets/icons/pohl_icon.svg" alt="">
             <div class="header-title">
                 <span [class.header-title--clickable]="devMode.isEnabled" (click)="devMode.isEnabled && router.navigate(['/'])">Pohlscher Resonator
@@ -72,12 +74,33 @@
                     <app-side-dock placement="header"></app-side-dock>
                 </div>
             }
-            <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
-                <img [src]="themeService.themeIconPath()" [alt]="themeService.isDarkMode() ? 'Dark mode' : 'Light mode'">
-            </button>
+            <!-- the design, shared with the portal and the other module; light/dark greyed out where the design has none -->
+            <div class="design-controls">
+                <select class="design-select" aria-label="Design" [value]="themeService.design().id" (change)="setDesign($event)">
+                    @for (design of themeService.designs; track design.id) {
+                        <option [value]="design.id" [selected]="design.id === themeService.design().id">{{ design.label }}</option>
+                    }
+                </select>
+                <button class="theme-toggle" (click)="toggleTheme()" [disabled]="!themeService.canToggleTheme()"
+                    [attr.title]="themeService.canToggleTheme() ? null : 'Design ' + themeService.design().label + ' hat keinen dunklen Modus'"
+                    [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+                    <img [src]="themeService.themeIconPath()" [alt]="themeService.isDarkMode() ? 'Dark mode' : 'Light mode'">
+                </button>
+            </div>
         </div>
     </header>
     
+    <!-- design M: the breadcrumb band below the header (hidden in CVC) -->
+    <nav class="band" aria-label="Brotkrumen">
+        <div class="brotkrumen">
+            <a href="http://www.praktikum.physik.uni-goettingen.de/">Physikalisches Praktikum</a>
+            <span class="trenner" aria-hidden="true">/</span>
+            <a href="../">INTERAPT</a>
+            <span class="trenner" aria-hidden="true">/</span>
+            <span aria-current="page">Pohlscher Resonator</span>
+        </div>
+    </nav>
+
     <!-- Sticky lines (stick on scroll) -->
     <div class="header-lines">
         <div class="line line-1"></div>

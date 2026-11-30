@@ -16,7 +16,7 @@
 .image-pair figure img {
     width: 100%;
     height: auto;
-    border-radius: 4px;
+    border-radius: min(4px, var(--radius-max));
 }
 
 .img-center.img-lg { max-width: 750px; }

@@ -17,12 +17,13 @@ header {
 /* one row, aligned with the nav-bar; the padding keeps it clear of the absolutely positioned theme toggle */
 .header-content {
     --header-dock-width: 5rem;      /* .header-dock: glossary and marks icons */
+    --header-controls-width: 5.9rem;  /* .design-controls: design select and theme toggle (measured) */
     position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 0.6rem;      /* icon above the nav's markers, title above its rows */
-    padding-right: 3rem;
+    padding-right: calc(var(--header-controls-width) + 1rem);
 }
 
 .header-icon {
@@ -79,12 +80,51 @@ header {
     background: var(--uni-blau-2);
 }
 
-/* Theme toggle button */
-.theme-toggle {
+/* Design select and theme toggle, at the header's right */
+.design-controls {
     position: absolute;
     top: 50%;
     right: 0;
     transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* a fixed width that fits the shown CVC or M, so the header's spacing doesn't depend on the longest option
+   (the open list shows every name in full); Classic reverts it and reserves its own room, see below */
+.design-select {
+    width: 3.5rem;
+    padding: 0.1rem 0.15rem;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: min(6px, var(--radius-max));
+    cursor: pointer;
+}
+
+/* the open list is drawn by the system on its own white surface: dark text there */
+.design-select option {
+    color: var(--uni-blau-1);
+    background: white;
+}
+
+.design-select:focus-visible {
+    outline: 3px solid var(--uni-blau-3);
+    outline-offset: 2px;
+}
+
+/* parts of design M (styles_design_m.css shows them) */
+.header-logo,
+.band {
+    display: none;
+}
+
+/* Theme toggle button */
+.theme-toggle {
     background: transparent;
     border: none;
     cursor: pointer;
@@ -92,12 +132,18 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     transition: all 0.3s ease;
 }
 
-.theme-toggle:hover {
-    transform: translateY(-50%) scale(1.2);
+.theme-toggle:not(:disabled):hover {
+    transform: scale(1.2);
+}
+
+/* greyed out, never hidden: a design without dark mode */
+.theme-toggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .theme-toggle img {
@@ -126,7 +172,7 @@ header {
     justify-content: space-between;
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     cursor: pointer;
 }
 
@@ -143,7 +189,7 @@ header {
     display: none;
     position: absolute;
     top: 50%;
-    right: 2.6rem;
+    right: calc(var(--header-controls-width) + 0.6rem);
     transform: translateY(-50%);
 }
 
@@ -154,7 +200,7 @@ header {
 
     .header-content--with-menu {
         padding-left: 3.25rem;
-        padding-right: calc(3rem + var(--header-dock-width));
+        padding-right: calc(var(--header-controls-width) + 0.6rem + var(--header-dock-width));
     }
 
     .header-dock {
@@ -188,6 +234,11 @@ header {
     .header-subtitle {
         margin-left: 0;
         font-size: 0.85rem;
+    }
+
+    /* beside the menu, the dock and the design select: the title and the login state stay, the course's name goes */
+    .header-content--with-menu .header-subtitle {
+        display: none;
     }
 }
 
@@ -229,7 +280,7 @@ header {
     background: var(--card-bg);
     color: var(--text-primary);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     padding: 2rem;
     max-width: 420px;
     width: 90%;
@@ -271,17 +322,204 @@ header {
 .session-dialog-confirm {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-body);
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     background: var(--button-color);
     color: var(--button-text-color);
     border: 2px solid var(--button-border-color);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     transition: background 0.3s ease;   /* no shadow: inside a box, the box lifts it */
 }
 
 .session-dialog-confirm:hover {
     background: var(--button-color-hover);
+}
+
+/* ── Design M (styles_design_m.css): a white header with the university's logo, a 3 px navy rule above it,
+      the breadcrumb band below; no stripes. Compacter than the M landing page's, a learning page needs the height. ── */
+:host-context([data-design="m"]) header {
+    padding: 0.6rem 1.5rem;
+    color: var(--m-blau);
+    background: #ffffff;
+    border-top: 3px solid var(--m-blau);
+}
+
+:host-context([data-design="m"]) .header-content {
+    align-items: center;
+}
+
+:host-context([data-design="m"]) .header-logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    margin-right: 0.6rem;
+}
+
+:host-context([data-design="m"]) .header-icon {
+    display: none;
+}
+
+:host-context([data-design="m"]) .header-title {
+    padding-left: 1rem;
+    border-left: 1px solid var(--m-linie);
+    color: var(--m-blau);
+    font-weight: 700;
+}
+
+:host-context([data-design="m"]) .header-subtitle {
+    color: var(--m-leise);
+    opacity: 1;
+}
+
+:host-context([data-design="m"]) .session-link {
+    color: var(--m-blau);
+    opacity: 1;
+}
+
+:host-context([data-design="m"]) .design-select {
+    color: var(--m-blau);
+    background: #ffffff;
+    border-color: var(--m-linie-stark);
+}
+
+/* the icon is drawn white on CVC's navy; on white it keeps its own dark lines */
+:host-context([data-design="m"]) .theme-toggle img {
+    filter: none;
+}
+
+:host-context([data-design="m"]) .menu-toggle {
+    border-color: var(--m-linie-stark);
+}
+
+:host-context([data-design="m"]) .menu-toggle span {
+    background: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .header-lines {
+    display: none;
+}
+
+:host-context([data-design="m"]) .band {
+    display: block;
+    border-bottom: 1px solid var(--m-linie);
+}
+
+:host-context([data-design="m"]) .brotkrumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 10px;
+    padding: 0.45rem 1.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--m-leise);
+}
+
+:host-context([data-design="m"]) .brotkrumen a {
+    color: var(--m-leise);
+    text-decoration: none;
+}
+
+:host-context([data-design="m"]) .brotkrumen a:hover {
+    text-decoration: underline;
+}
+
+:host-context([data-design="m"]) .trenner {
+    color: #92969b;
+}
+
+:host-context([data-design="m"]) .session-dialog {
+    border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+    /* the module's name is in the band; the logo and the controls need the row */
+    :host-context([data-design="m"]) .header-title,
+    :host-context([data-design="m"]) .header-subtitle {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    :host-context([data-design="m"]) header {
+        padding: 0.6rem 1rem;
+    }
+
+    :host-context([data-design="m"]) .header-logo {
+        height: 30px;
+    }
+
+    /* beside the menu, the dock and the design select only ~120 px are left */
+    :host-context([data-design="m"]) .header-content--with-menu .header-logo {
+        height: 22px;
+    }
+
+    :host-context([data-design="m"]) .brotkrumen {
+        padding-inline: 1rem;
+    }
+}
+
+/* ── Design Classic (styles_design_classic.css): plain black text on white, a grooved rule below, the browser's
+      own select; no stripes, no logo ── */
+:host-context([data-design="classic"]) .header-content {
+    --header-controls-width: 7rem;  /* the native select is as wide as „Classic“ (measured) */
+}
+
+:host-context([data-design="classic"]) header {
+    padding: 8px;
+    color: #000000;
+    background: #ffffff;
+    border-bottom: 2px groove var(--classic-grey);
+}
+
+:host-context([data-design="classic"]) .header-icon {
+    display: none;
+}
+
+:host-context([data-design="classic"]) .header-title {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+:host-context([data-design="classic"]) .header-subtitle {
+    font-size: 1em;
+    font-style: italic;
+    opacity: 1;
+}
+
+:host-context([data-design="classic"]) .session-link {
+    color: var(--classic-link);
+    text-decoration: underline;
+    opacity: 1;
+}
+
+:host-context([data-design="classic"]) .design-select {
+    all: revert;
+}
+
+:host-context([data-design="classic"]) .theme-toggle img {
+    filter: none;
+}
+
+:host-context([data-design="classic"]) .theme-toggle:not(:disabled):hover {
+    transform: none;
+}
+
+:host-context([data-design="classic"]) .menu-toggle {
+    border-color: #000000;
+}
+
+:host-context([data-design="classic"]) .menu-toggle span {
+    background: #000000;
+}
+
+:host-context([data-design="classic"]) .header-lines {
+    display: none;
+}
+
+:host-context([data-design="classic"]) .session-dialog {
+    border: 2px outset #c0c0c0;
+    box-shadow: none;
 }

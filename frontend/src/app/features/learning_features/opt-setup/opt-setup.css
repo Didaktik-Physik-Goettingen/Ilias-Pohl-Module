@@ -6,7 +6,7 @@
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 .video-container {
@@ -18,5 +18,5 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }

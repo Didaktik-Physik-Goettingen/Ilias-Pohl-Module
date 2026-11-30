@@ -49,7 +49,7 @@
     text-align: left;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: min(5px, var(--radius-max));
     transition: background 0.15s, border-color 0.15s;
 }
 
@@ -105,7 +105,7 @@
     color: white;
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     transition: background 0.15s;
 }
 
@@ -140,5 +140,32 @@
     line-height: 16px;
     color: var(--uni-blau-1);
     background: white;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
+}
+
+/* ── Design M (styles_design_m.css): the header is white, so the icons are navy and the badge inverted ── */
+:host-context([data-design="m"]) .dock--header .dock-btn {
+    color: var(--m-blau);
+    border-color: var(--m-linie-stark);
+}
+
+:host-context([data-design="m"]) .dock--header .dock-btn:hover:not(:disabled),
+:host-context([data-design="m"]) .dock--header .dock-btn:focus-visible {
+    background: var(--m-auswahl);
+}
+
+:host-context([data-design="m"]) .dock--header .dock-count {
+    color: #ffffff;
+    background: var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): black icons, no boxes ── */
+:host-context([data-design="classic"]) .dock--header .dock-btn {
+    color: #000000;
+    border-color: #000000;
+}
+
+:host-context([data-design="classic"]) .dock--header .dock-count {
+    color: #ffffff;
+    background: #000000;
 }
