@@ -77,11 +77,13 @@
     border: 1px solid var(--border-soft);
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* as the questions' answer options (styles_evaluation.css): a blue edge on hover, outlined when chosen */
 .effort-option:hover {
     background: var(--surface-option-hover);
+    border-color: var(--uni-blau-4);
 }
 
 .effort-option input {
@@ -111,16 +113,16 @@
     overflow-wrap: anywhere;
 }
 
-.effort-option.selected {
-    background: var(--control-fill);
-    border-color: var(--control-fill);
-    color: var(--control-text);
+.effort-option.selected,
+.effort-option.selected:hover {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 1px var(--text-primary);
 }
 
 
 /* the module's .btn (styles.css) in a box: no shadow, the dialog lifts them; sized by their labels.
    Weiter: white with a navy edge, navy tint on hover, greyed out until a choice (.btn:disabled).
-   Keine Angabe: the quiet way aside, grey, so it ranks below Weiter (as the portal's guest button). */
+   Keine Angabe: the quiet way aside (.btn-quiet, as „Entfernen“), so it ranks below Weiter. */
 .effort-actions {
     display: flex;
     justify-content: flex-end;
@@ -137,18 +139,6 @@
 
 .effort-actions .btn:hover:not(:disabled) {
     box-shadow: none;
-}
-
-.effort-actions .effort-skip {
-    color: var(--text-muted);
-    background: transparent;
-    border-color: var(--border-soft);
-}
-
-.effort-actions .effort-skip:hover:not(:disabled) {
-    color: var(--text-muted);
-    background: var(--quiet-fill-hover);
-    border-color: var(--border-soft);
 }
 
 

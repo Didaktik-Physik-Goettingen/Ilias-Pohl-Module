@@ -1,16 +1,10 @@
-/* One bar, like the overlay's tab row in one piece: card colour, the navy edge of Weiter/Zurück and a clear shadow,
-   so it stands out from the white text box it floats over (Carlo, 2026-11-28: the soft edge was too faint). Its options are segments without edges of their own, divided by a thin
-   line; hover and the chosen kind fill a segment to the bar's edge. Fixed to the viewport, moved on scroll. */
+/* One bar (.mark-segments in styles.css, as the overlay's tabs), fixed to the viewport and moved on scroll, with a
+   clear shadow so it stands out from the white text box it floats over (Carlo, 2026-11-28: the soft edge was too
+   faint). */
 .mark-bar {
     position: fixed;
     z-index: 900;       /* below the header stripes (999) and dialogs */
-    display: flex;
-    align-items: stretch;
-    overflow: hidden;
     transform: translateY(-50%);
-    background: var(--card-bg);
-    border: 1.5px solid var(--text-primary);
-    border-radius: 8px;
     box-shadow: 0 4px 14px var(--mark-bar-shadow);
     white-space: nowrap;
 }
@@ -21,43 +15,6 @@
 
 .mark-bar--align-right {
     transform: translateX(-100%);
-}
-
-.mark-bar-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.85rem;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--text-primary);
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
-
-.mark-bar-btn + .mark-bar-btn {
-    border-left: 1px solid var(--border-soft);
-}
-
-.mark-bar-btn:hover {
-    background: var(--surface-option-hover);
-}
-
-.mark-bar-btn:focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: -3px;
-}
-
-/* the mark's current kind, when the bar is opened on a mark */
-.mark-bar-btn--active,
-.mark-bar-btn--active:hover {
-    font-weight: 600;
-    background: var(--surface-option-hover);
 }
 
 /* „Entfernen“: muted, like the quiet button of „Keine Angabe“ */
@@ -79,7 +36,7 @@
 
 /* phones: a full-size touch target */
 @media (pointer: coarse) {
-    .mark-bar-btn {
+    .mark-bar .mark-segment {
         min-height: 40px;
     }
 }

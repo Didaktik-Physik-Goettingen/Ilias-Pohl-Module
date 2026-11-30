@@ -575,41 +575,52 @@ mjx-container.mark-pending > mjx-math   { --mark-band-color: var(--mark-pending-
 .mark-edge--resolved  { border-left-color: rgb(var(--mark-unclear-rgb) / 0.35); }
 
 /* Marking's controls, in the module's own forms (no new ones):
-   - .mark-option: choosing a kind or a view (the bar's Wichtig/Unklar, the overlay's tabs), like the answer options
-     of the questions (styles_evaluation.css): a soft box, a blue edge on hover, outlined when chosen;
+   - .mark-segments: choosing a kind or a view (the bar's Wichtig/Unklar, the overlay's tabs Alle/Wichtig/Unklar),
+     one bar with the navy edge of Weiter/Zurück; its options (.mark-segment) are segments without edges of their
+     own, divided by a thin line; hover and the chosen one fill a segment to the bar's edge (Carlo, 2026-11-30: the
+     tabs as the bar);
    - .mark-swatch: the colour a kind gets on the page, beside its name;
    - .mark-check: „Geklärt“, a checkbox as quiet as „Entfernen“ (.btn-small.btn-quiet) and as tall. */
-.mark-option {
+.mark-segments {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1.5px solid var(--text-primary);
+    border-radius: 8px;
+}
+.mark-segment {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: calc(0.35rem + 1px) 0.85rem;    /* as tall as a .btn-small (2px border there, 1px here) */
+    padding: 0.4rem 0.85rem;
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.5;
     color: var(--text-primary);
-    background: var(--surface-option);
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background 0.3s ease;
 }
-.mark-option:hover {
+.mark-segment + .mark-segment {
+    border-left: 1px solid var(--border-soft);
+}
+.mark-segment:hover {
     background: var(--surface-option-hover);
-    border-color: var(--uni-blau-4);
 }
-.mark-option:focus-visible {
+.mark-segment:focus-visible {
     outline: 2px solid var(--text-primary);
-    outline-offset: 2px;
+    outline-offset: -3px;
 }
-.mark-option--active,
-.mark-option--active:hover {
+.mark-segment--active,
+.mark-segment--active:hover {
     font-weight: 600;
-    border-color: var(--text-primary);
-    box-shadow: 0 0 0 1px var(--text-primary);
+    background: var(--surface-option-hover);
 }
 
 .mark-swatch {

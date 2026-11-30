@@ -3,10 +3,11 @@
     <button class="overlay-close" (click)="close()" aria-label="Schließen">✕</button>
 </div>
 
-<div class="marks-tabs" role="tablist" aria-label="Markierungen anzeigen">
+<div class="marks-tabs">
+    <div class="marks-tabbar mark-segments" role="tablist" aria-label="Markierungen anzeigen">
     @for (t of tabs; track t.id) {
-        <button type="button" class="marks-tab mark-option" role="tab" [attr.data-tab]="t.id" id="marks-tab-{{ t.id }}"
-            [class.mark-option--active]="tab() === t.id"
+        <button type="button" class="marks-tab mark-segment" role="tab" [attr.data-tab]="t.id" id="marks-tab-{{ t.id }}"
+            [class.mark-segment--active]="tab() === t.id"
             [attr.aria-selected]="tab() === t.id" [attr.tabindex]="tab() === t.id ? 0 : -1"
             aria-controls="marks-panel"
             (click)="tab.set(t.id)" (keydown)="onTabKey($event)">
@@ -16,6 +17,7 @@
             {{ t.label }} ({{ counts()[t.id] }})
         </button>
     }
+    </div>
 </div>
 
 <div class="overlay-body" id="marks-panel" role="tabpanel" [attr.aria-labelledby]="'marks-tab-' + tab()">
