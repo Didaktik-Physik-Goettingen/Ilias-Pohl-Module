@@ -195,6 +195,7 @@ Endpoints, schema and the login model: the portal's README and `design_notes.md`
 - **theme.ts:** toggles light / dark mode
 - **session.ts:** who is using the module: the logged-in student (asked from the portal's `api/auth/me` by an app initializer, before the tracking services read their stored state) or a guest with a generated `rogue_user_` id; exposes `isRogueUser()`, `loginExpired`, `loginUrl()` and `logout()`
 - **analytics.ts:** tracks page visit durations on route changes
+- **glossary-views.ts:** records each view in the glossary overlay (a term or the list, how it was reached, for how long); per student in `localStorage` until the server has confirmed it
 - **results-tracking.ts:** logs learning question answers; allows retries and sends each attempt; per student in `localStorage`
 - **test-tracking.ts:** logs test question answers; blocks re-submission of the same question; per student in `localStorage`; `isTestFinished()` tells whether every question of a test was submitted
 - **attempt-outbox.ts:** holds each submitted answer, also across reloads, until the server has confirmed it

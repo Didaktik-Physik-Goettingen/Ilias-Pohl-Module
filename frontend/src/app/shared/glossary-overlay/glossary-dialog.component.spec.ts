@@ -5,17 +5,21 @@ import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 import { GlossaryDialogComponent } from './glossary-dialog.component';
 import { GLOSSARY_TERMS } from '../../features/glossary/glossary-terms';
+import { GlossaryViews } from '../../core/services/glossary-views';
+import { STORAGE_PREFIX } from '../../core/services/storage-prefix';
 
 // Module-independent: the expectations come from the module's own registry.
 describe('GlossaryDialogComponent', () => {
     let fixture: ComponentFixture<GlossaryDialogComponent>;
 
-    async function openWith(term: string | null) {
+    async function openWith(term: string | null, source?: string) {
+        localStorage.clear();
+        localStorage.setItem(STORAGE_PREFIX + 'framework_session_id', 'student-a');   // a guest records nothing
         await TestBed.configureTestingModule({
             imports: [GlossaryDialogComponent],
             providers: [
                 provideRouter([]),
-                { provide: DIALOG_DATA, useValue: { term } },
+                { provide: DIALOG_DATA, useValue: { term, source } },
                 { provide: DialogRef, useValue: { close: vi.fn() } },
             ],
         }).compileComponents();
@@ -85,6 +89,33 @@ describe('GlossaryDialogComponent', () => {
         TestBed.resetTestingModule();
         await openWith('no-such-term');
         expect(el().querySelector('.overlay-missing')?.textContent).toContain('no-such-term');
+    });
+
+    // what was recorded: [term, source, searched] per view
+    const recorded = () => TestBed.inject(GlossaryViews).getUnsent().map(v => [v.term, v.source, v.searched]);
+
+    it('records the views: the list from the button, a card, back to the list, until it closes', async () => {
+        await openWith(null);
+        search(GLOSSARY_TERMS[0].title.slice(0, 3));
+        cards()[0].click();
+        fixture.detectChanges();
+        (el().querySelector('.overlay-back') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        expect(recorded()).toEqual([[null, 'button', true], [GLOSSARY_TERMS[0].slug, 'list', true]]);
+        fixture.destroy();
+        expect(recorded()).toEqual([[null, 'button', true], [GLOSSARY_TERMS[0].slug, 'list', true], [null, 'back', true]]);
+    });
+
+    it('records a term opened from a link with its way in, and the search text never', async () => {
+        await openWith(GLOSSARY_TERMS[0].slug, 'mark-context');
+        fixture.destroy();
+        expect(recorded()).toEqual([[GLOSSARY_TERMS[0].slug, 'mark-context', false]]);
+        TestBed.resetTestingModule();
+
+        await openWith(null);
+        search('Geheimnis');
+        fixture.destroy();
+        expect(JSON.stringify(TestBed.inject(GlossaryViews).getUnsent())).not.toContain('Geheimnis');
     });
 
     it('has a distinct slug for every term', () => {

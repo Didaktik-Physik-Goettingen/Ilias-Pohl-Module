@@ -99,7 +99,7 @@ export class MarkContextDialogComponent implements AfterViewInit {
         const link = (event.target as Element | null)?.closest?.('a[data-glossary]');
         if (!link) return;
         event.preventDefault();
-        this.glossary.open(link.getAttribute('data-glossary')!);
+        this.glossary.open(link.getAttribute('data-glossary')!, 'mark-context');
     }
 
 

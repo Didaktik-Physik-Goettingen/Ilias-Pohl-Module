@@ -9,6 +9,7 @@ import { AttemptOutbox, AttemptRow } from './attempt-outbox';
 import { MODULE_NAME } from './storage-prefix';
 import { EffortRating, EffortRatingRow } from './effort-rating';
 import { Mark, MarkEvent, Marks } from './marks';
+import { GlossaryView, GlossaryViews } from './glossary-views';
 
 
 
@@ -40,13 +41,15 @@ export class DataExport {
         private visitedPages: VisitedPages,
         private outbox: AttemptOutbox,
         private effortRating: EffortRating,
-        private marks: Marks
+        private marks: Marks,
+        private glossaryViews: GlossaryViews
     ) {
         if (isPlatformBrowser(this.platformId)) {
             // beforeunload doesn't fire reliably on phones; a tab sent to the background may never come back
-            window.addEventListener('pagehide', () => this.saveProgress());
+            // a glossary view still open ends first, so it goes out with this save
+            window.addEventListener('pagehide', () => { this.glossaryViews.pause(); this.saveProgress(); });
             document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'hidden') this.saveProgress();
+                if (document.visibilityState === 'hidden') { this.glossaryViews.pause(); this.saveProgress(); }
             });
         }
     }
@@ -131,7 +134,7 @@ export class DataExport {
 
         const username = this.sessionService.sessionId();
         const batch = this.nextBatch();
-        if (!username || (!batch.visits.length && !batch.attempts.length && !batch.ratings.length && !batch.marks.length)) return;
+        if (!username || (!batch.visits.length && !batch.attempts.length && !batch.ratings.length && !batch.marks.length && !batch.glossary.length)) return;
 
         this.saving = true;
         try {
@@ -143,7 +146,8 @@ export class DataExport {
                     visits: batch.visits.map(v => ({ page: v.page, startTime: v.startTime, duration_s: v.duration_s })),
                     attempts: batch.attempts,
                     ratings: batch.ratings,
-                    marks: batch.marks
+                    marks: batch.marks,
+                    glossary: batch.glossary
                 }),
                 keepalive: true   // survives page unload
             });
@@ -158,6 +162,7 @@ export class DataExport {
             // only a portal that knows marks stores them; an older one answers 200 and ignores them
             const accepted = await Promise.resolve().then(() => response.json()).then(r => r?.accepted, () => null);
             if (Array.isArray(accepted) && accepted.includes('marks')) this.marks.markSent(batch.marks);
+            if (Array.isArray(accepted) && accepted.includes('glossary')) this.glossaryViews.markSent(batch.glossary);
             console.log('Progress saved to backend.');
         } catch (err) {
             console.error('Failed to save progress:', err);
@@ -167,7 +172,7 @@ export class DataExport {
     }
 
 
-    private nextBatch(): { visits: PageVisit[]; attempts: AttemptRow[]; ratings: EffortRatingRow[]; marks: MarkEvent[] } {
+    private nextBatch(): { visits: PageVisit[]; attempts: AttemptRow[]; ratings: EffortRatingRow[]; marks: MarkEvent[]; glossary: GlossaryView[] } {
         let budget = this.MAX_BODY_BYTES;
         const fits = (row: unknown) => {
             const size = new Blob([JSON.stringify(row)]).size;
@@ -180,7 +185,8 @@ export class DataExport {
         const ratings = this.effortRating.getUnsent().filter(fits);
         const marks = this.marks.getUnsent().filter(fits);
         const visits = this.analyticsService.getUnsentVisits().filter(fits);
-        return { visits, attempts, ratings, marks };
+        const glossary = this.glossaryViews.getUnsent().filter(fits);
+        return { visits, attempts, ratings, marks, glossary };
     }
 
 

@@ -8,6 +8,7 @@ import { AttemptOutbox, AttemptRow } from './attempt-outbox';
 import { Session } from './session';
 import { EffortRating } from './effort-rating';
 import { Marks } from './marks';
+import { GlossaryViews } from './glossary-views';
 
 describe('DataExport', () => {
   let service: DataExport;
@@ -142,5 +143,30 @@ describe('DataExport', () => {
     fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ pageVisits: [], attempts: [] }) });
     await service.loadProgress();
     expect(marks.list().length).toBe(1);
+  });
+  it('sends glossary views and forgets them only once the portal says it stores them', async () => {
+    const views = TestBed.inject(GlossaryViews);
+    const owner = {};
+    views.start(owner, 'amplitude', 'link', false);
+    views.end(owner);
+    fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true, accepted: ['visits', 'attempts', 'ratings', 'marks'] }) });
+    await service.saveProgress();
+    expect(sentBody().glossary).toEqual([expect.objectContaining({ term: 'amplitude', source: 'link', resumed: false })]);
+    expect(views.getUnsent().length).toBe(1);        // an older portal: kept for the next save
+
+    fetchMock.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ ok: true, accepted: ['visits', 'attempts', 'ratings', 'marks', 'glossary'] }) });
+    await service.saveProgress();
+    expect(views.getUnsent()).toEqual([]);
+  });
+
+  it('ends a glossary view still open when the tab is hidden, so it goes out with that save', async () => {
+    const views = TestBed.inject(GlossaryViews);
+    views.start({}, 'hom-dgl', 'link', false);
+    const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    hidden.mockRestore();
+    // earlier tests' instances listen too; one of the saves carries the view
+    const sentViews = () => fetchMock.mock.calls.flatMap(c => JSON.parse(c[1].body).glossary ?? []);
+    await vi.waitFor(() => expect(sentViews()).toEqual([expect.objectContaining({ term: 'hom-dgl' })]));
   });
 });
