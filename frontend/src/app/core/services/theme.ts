@@ -22,6 +22,7 @@ export const DESIGNS: readonly Design[] = [
     { id: 'cvc', label: 'CVC', dark: true },
     { id: 'm',   label: 'M',   dark: false },
     { id: 'classic', label: 'Classic', dark: false },
+    { id: 'barbie', label: 'Barbie', dark: false },
 ];
 
 export const DEFAULT_DESIGN = 'cvc';

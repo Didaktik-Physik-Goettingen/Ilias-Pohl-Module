@@ -523,3 +523,13 @@ header {
     border: 2px outset #c0c0c0;
     box-shadow: none;
 }
+
+/* ── Design Barbie (styles_design_barbie.css): CVC's header in pink, through the tokens; only the select's
+      longer name needs room ── */
+:host-context([data-design="barbie"]) .header-content {
+    --header-controls-width: 6.4rem;
+}
+
+:host-context([data-design="barbie"]) .design-select {
+    width: 4rem;
+}

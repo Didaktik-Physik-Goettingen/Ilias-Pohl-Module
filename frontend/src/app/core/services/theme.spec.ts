@@ -53,11 +53,13 @@ describe('ThemeService', () => {
     expect(root.getAttribute('data-theme')).toBe('dark');
   });
 
-  it('knows Classic, light only like M', () => {
+  it('knows Classic and Barbie, light only like M', () => {
     const service = create();
-    service.setDesign('classic');
-    expect(root.getAttribute('data-design')).toBe('classic');
-    expect(service.canToggleTheme()).toBe(false);
+    for (const id of ['classic', 'barbie']) {
+      service.setDesign(id);
+      expect(root.getAttribute('data-design')).toBe(id);
+      expect(service.canToggleTheme()).toBe(false);
+    }
   });
 
   it('stores the toggle unprefixed, shared with the portal and the other module', () => {

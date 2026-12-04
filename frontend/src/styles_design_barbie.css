@@ -1,0 +1,88 @@
+/* Design "Barbie": CVC's layout in pink. A hot-pink header with light-pink, white and deep-pink stripes, a blush
+   page, deep-berry text, pink headings and links, pill-shaped buttons with the way on filled pink. Light only.
+   What stays: the colours that carry meaning (tests yellow, target purple, marks, right/wrong feedback, the lamp
+   boxes' orange), the figures and the simulations.
+
+   Contrast (on white): text #4a1236 13:1, deep pink #b0156a 6.6:1, hot pink #e0218a 6.1:1 (also white on it),
+   muted #8a4a6e 6.4:1, locked nav rows #8a5a75 4.6:1 on the nav's petal.
+
+   Almost all tokens: the university's blues become pinks, so every rule that names one follows. Everything is
+   under [data-design="barbie"], so the other designs are untouched. Components: :host-context([data-design=
+   "barbie"]) blocks in header and nav-bar. Kept in sync with the Pohl module (design_notes.md, section 8). */
+
+[data-design="barbie"] {
+    --b-pink: #e0218a;          /* header, the way on, headings */
+    --b-pink-deep: #b0156a;     /* links, hovers, sub-headings */
+    --b-pink-light: #ff69b4;    /* stripes, accents */
+    --b-blush: #fff4f9;         /* the page */
+    --b-petal: #ffe3f0;         /* nav, footer */
+    --b-rose: #ffd0e6;          /* hover fills */
+    --b-berry: #4a1236;         /* text */
+
+    --uni-blau-1: var(--b-pink);
+    --uni-blau-2: var(--b-pink-deep);
+    --uni-blau-3: var(--b-pink-light);
+    --uni-blau-4: #f8a5cf;
+    --sky-blue: var(--b-pink-light);
+
+    --font-body: 'Nunito', 'Quicksand', 'Trebuchet MS', 'Segoe UI', sans-serif;
+
+    --bg-primary: var(--b-petal);
+    --bg-secondary: #ffffff;
+    --bg-main: var(--b-blush);
+    --card-bg: #ffffff;
+    --bg-footer: var(--b-petal);
+    --border-color: rgba(224, 33, 138, 0.15);
+    --border-soft: #f6bfd9;
+    --shadow-color: rgba(224, 33, 138, 0.15);
+
+    --text-primary: var(--b-berry);
+    --text-secondary: var(--b-pink-deep);
+    --text-muted: #8a4a6e;
+
+    --surface-option: #fff0f7;
+    --surface-option-hover: var(--b-petal);
+    --surface-info: linear-gradient(135deg, var(--b-petal) 0%, var(--b-blush) 100%);
+    --surface-info-hover: linear-gradient(135deg, var(--b-rose) 0%, var(--b-petal) 100%);
+    --surface-disabled: #f7ecf1;
+    --surface-disabled-option: #f1dce6;
+    --quiet-fill-hover: #fbe9f2;
+
+    --button-color: #ffffff;
+    --button-color-hover: var(--b-petal);
+    --button-border-color: var(--b-pink);
+    --button-text-color: var(--b-pink-deep);
+    --button-text-color-hover: var(--b-pink-deep);
+    --control-fill: var(--b-pink);
+    --control-text: #ffffff;
+    --switch-on: var(--b-pink);
+
+    --glossary-link-color: var(--b-pink);
+    --glossary-link-color-hover: var(--b-pink-deep);
+    --mark-pending-bg: rgba(224, 33, 138, 0.25);
+    --mark-bar-shadow: rgba(224, 33, 138, 0.3);
+    --row-edge: rgba(224, 33, 138, 0.3);
+    --nav-locked: #8a5a75;
+    --rail-locked: #f3c4da;
+}
+
+[data-design="barbie"] h1 {
+    color: var(--b-pink);
+}
+
+/* ── Buttons: pills; the way on filled hot pink ─────────────────────────────────────── */
+[data-design="barbie"] :is(.btn, a.btn, button.btn, .eval-btn, .decision-btn) {
+    border-radius: 999px;
+}
+
+[data-design="barbie"] .button-container > .btn:not(.btn-back):not(:disabled) {
+    color: #ffffff;
+    background: var(--b-pink);
+    border-color: var(--b-pink);
+}
+
+[data-design="barbie"] .button-container > .btn:not(.btn-back):hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--b-pink-deep);
+    border-color: var(--b-pink-deep);
+}

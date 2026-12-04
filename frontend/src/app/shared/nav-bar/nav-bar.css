@@ -434,3 +434,8 @@
 :host-context([data-design="classic"]) .seg-dropdown {
     padding-left: 1.5em;
 }
+
+/* ── Design Barbie (styles_design_barbie.css): the line, markers and current row in deep pink ── */
+:host-context([data-design="barbie"]) .nav-bar {
+    --text-primary: var(--b-pink-deep);
+}

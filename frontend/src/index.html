@@ -11,7 +11,7 @@
 	     portal's design.js: dark only in a design that has it -->
 	<script>
 		try {
-			var designs = { m: { dark: false }, classic: { dark: false } };
+			var designs = { m: { dark: false }, classic: { dark: false }, barbie: { dark: false } };
 			var design = localStorage.getItem('design');
 			if (designs[design]) document.documentElement.setAttribute('data-design', design);
 			if (localStorage.getItem('theme') === 'dark' && !(designs[design] && !designs[design].dark)) {

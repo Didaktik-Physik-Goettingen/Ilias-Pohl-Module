@@ -33,7 +33,8 @@
               "src/styles_summary.css",
               "src/styles_simulation.css",
               "src/styles_design_m.css",
-              "src/styles_design_classic.css"
+              "src/styles_design_classic.css",
+              "src/styles_design_barbie.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
